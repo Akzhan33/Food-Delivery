@@ -27,3 +27,15 @@ export function formatItemsCount(count: number) {
     }
     return `${count} ${word}`;
 }
+
+export function formatDistance(meters: number) {
+    if (!Number.isFinite(meters) || meters <= 0) return '0 м';
+    if (meters < 995) {
+        return `${Math.max(10, Math.round(meters / 10) * 10)} м`;
+    }
+    const km = meters / 1000;
+    if (km < 10) {
+        return `${String(Math.round(km * 10) / 10).replace('.', ',')} км`;
+    }
+    return `${String(Math.round(km)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} км`;
+}
